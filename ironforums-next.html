@@ -170,12 +170,12 @@
 
       <div class="card">
         <h2>Who else should be at the table?</h2>
-        <p>Make the invite and connect us. I need to know guests are coming so I can save them a seat, have food for them, and prepare them for their Forum experience.</p>
-        <p><a class="btn btn-ghost" id="introduce" href="#">Introduce us by email</a></p>
-        <div class="field" style="margin-bottom:0">
+        <p>Name who comes to mind. This week, tell them why this matters to you. When they're interested in being a guest or joining, connect us so I can save them a seat, have food for them, and prepare them for their Forum experience.</p>
+        <div class="field">
           <label class="lbl" for="guest">Who are you inviting so I can look out for them? (optional)</label>
           <input type="text" id="guest" maxlength="200" />
         </div>
+        <label class="choice" style="margin-bottom:0"><input type="checkbox" id="sendInvite" /><span><strong>Email me an invite I can use.</strong></span></label>
       </div>
 
       <div class="hp" aria-hidden="true"><label for="hp">Leave this empty</label><input type="text" id="hp" name="nx_leave_blank" tabindex="-1" autocomplete="off" /></div>
@@ -187,6 +187,7 @@
     <div class="card done" id="done" hidden tabindex="-1">
       <h2>Thank you.</h2>
       <p>I'll be in touch soon. You don't have to lead alone.</p>
+      <p id="inviteNote" hidden></p>
     </div>
   </main>
 
@@ -264,10 +265,6 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNext(); });
       window.addEventListener('resize', function () { if (isOpen()) place(); });
 
-      $('introduce').href = 'mailto:?cc=hhaynes@ironforums.org'
-        + '&subject=' + encodeURIComponent('Introducing you to Heath, Iron Forums Houston')
-        + '&body=' + encodeURIComponent('I want to connect you with Heath Haynes (copied here), who facilitates the Houston Iron Forum I told you about, so he can get you a seat at the table.');
-
       function clearError(box) {
         box.classList.remove('invalid');
         var old = box.querySelector('.field-error');
@@ -286,7 +283,7 @@
         box.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }
       function fixed(e) {
-        var box = e.target.type === 'radio' || e.target.type === 'checkbox' ? form.querySelector('fieldset') : e.target.closest('.field');
+        var box = e.target.type === 'radio' || e.target.id === 'scholarship' ? form.querySelector('fieldset') : e.target.closest('.field');
         if (box) clearError(box);
       }
       form.addEventListener('input', fixed);
@@ -306,6 +303,7 @@
           scholarship: $('scholarship').checked,
           valuable: $('valuable').value.trim(),
           guest: $('guest').value.trim(),
+          sendInvite: $('sendInvite').checked,
           hp: $('hp').value,
           startedAt: startedAt
         };
@@ -324,6 +322,14 @@
           body: JSON.stringify(data)
         }).then(function (res) {
           if (!res.ok) throw new Error('bad status');
+          return res.json().catch(function () { return {}; });
+        }).then(function (answer) {
+          if (data.sendInvite) {
+            $('inviteNote').textContent = answer.inviteSent === false
+              ? 'Your invite email didn\'t go out. Email hhaynes@ironforums.org and I\'ll send it to you.'
+              : 'Check your email for your invite.';
+            $('inviteNote').hidden = false;
+          }
           form.hidden = true;
           $('intro').hidden = true;
           $('done').hidden = false;
