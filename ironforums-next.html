@@ -322,12 +322,8 @@
           body: JSON.stringify(data)
         }).then(function (res) {
           if (!res.ok) throw new Error('bad status');
-          return res.json().catch(function () { return {}; });
-        }).then(function (answer) {
           if (data.sendInvite) {
-            $('inviteNote').textContent = answer.inviteSent === false
-              ? 'Your invite email didn\'t go out. Email hhaynes@ironforums.org and I\'ll send it to you.'
-              : 'Check your email for your invite.';
+            $('inviteNote').textContent = 'I\'ll email you your invite.';
             $('inviteNote').hidden = false;
           }
           form.hidden = true;
