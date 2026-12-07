@@ -16,3 +16,9 @@
   from = "/ifhouston"
   to = "/ironforums-houston#register"
   status = 302
+
+# Short address for the Pilot Forum next-step form (QR code on the closing slide).
+[[redirects]]
+  from = "/ifnext"
+  to = "/ironforums-next"
+  status = 302
