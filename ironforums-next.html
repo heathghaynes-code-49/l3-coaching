@@ -19,6 +19,8 @@
     :root {
       --navy: #043370; --navy-deep: #03244f; --gold: #dc981b; --gold-soft: #fdf3dc; --paper: #f8f4ed;
       --ink: #13233b; --muted: #55657d; --line: rgba(19,35,59,.16); --radius: 18px;
+      --ease: cubic-bezier(.32,.72,0,1); /* settles smoothly, no bounce */
+      --alert: #a3271b;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
@@ -55,16 +57,18 @@
     input:focus, textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(4,51,112,.14); }
     fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
     legend { padding: 0; font: 700 1.55rem/1.1 'League Spartan', sans-serif; color: var(--navy); margin-bottom: .9rem; }
-    .choice { display: flex; gap: .8rem; align-items: flex-start; padding: .95rem 1rem; border: 1.5px solid var(--line); border-radius: 14px; margin-bottom: .6rem; cursor: pointer; background: #fff; }
+    .choice { display: flex; gap: .8rem; align-items: flex-start; padding: .95rem 1rem; border: 1.5px solid var(--line); border-radius: 14px; margin-bottom: .6rem; cursor: pointer; background: #fff; transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease, transform .1s ease-out; -webkit-tap-highlight-color: transparent; }
+    label.choice:active { transform: scale(.985); }
     .choice input { flex: none; width: 20px; height: 20px; margin: .15rem 0 0; accent-color: var(--navy); }
     .choice:has(input:checked) { border-color: var(--navy); background: rgba(4,51,112,.05); box-shadow: 0 0 0 1px var(--navy); }
     .choice strong { display: block; color: var(--navy); }
     .choice.stacked { flex-direction: column; gap: 0; padding-bottom: .4rem; cursor: default; }
     .pick { display: flex; gap: .8rem; align-items: flex-start; cursor: pointer; }
-    .hint { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; margin-left: 1.9rem; padding: 0; background: none; border: 0; font: 700 .95rem 'Quicksand', sans-serif; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .hint { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; margin-left: 1.9rem; padding: 0; background: none; border: 0; font: 700 .95rem 'Quicksand', sans-serif; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; transition: opacity .1s ease; }
+    .hint:active { opacity: .55; }
     .hint .i { flex: none; width: 19px; height: 19px; border-radius: 50%; background: var(--gold); color: var(--navy-deep); font: 700 .8rem/19px 'Poppins', sans-serif; text-align: center; }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 1rem 1.5rem; min-height: 48px; border-radius: 999px; border: 2px solid transparent; font: 600 1rem/1.25 'Poppins', sans-serif; text-decoration: none; cursor: pointer; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 1rem 1.5rem; min-height: 48px; border-radius: 999px; border: 2px solid transparent; font: 600 1rem/1.25 'Poppins', sans-serif; text-decoration: none; cursor: pointer; transition: transform .1s ease-out, opacity .2s ease; -webkit-tap-highlight-color: transparent; }
     .btn:active { transform: scale(.97); }
     .btn-gold { background: var(--gold); color: var(--navy-deep); }
     .btn-navy { background: var(--navy); color: #fff; }
@@ -75,15 +79,40 @@
     .error:empty { display: none; }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-    dialog { width: min(92vw, 460px); border: 0; border-radius: var(--radius); padding: 1.6rem 1.4rem; color: var(--ink); box-shadow: 0 30px 70px -20px rgba(3,36,79,.5); }
-    dialog::backdrop { background: rgba(3,36,79,.55); }
-    .close { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -.7rem 0 .4rem -.6rem; padding: 0; border: 0; border-radius: 50%; background: rgba(4,51,112,.08); color: var(--navy); cursor: pointer; }
-    dialog h2 { font-size: 1.9rem; color: var(--navy); margin-bottom: .8rem; }
-    .steps { margin: 0; padding-left: 1.3rem; }
-    .steps li { margin-bottom: .8rem; }
+    /* "What happens next": a popover that grows out of its prompt and leaves the same way */
+    .pop {
+      position: absolute; z-index: 20; width: min(360px, calc(100vw - 24px)); padding: 1.15rem 1.2rem 1.25rem;
+      font-size: 1rem; line-height: 1.55; color: var(--ink);
+      background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(19,35,59,.1); border-radius: 16px;
+      box-shadow: 0 18px 45px -14px rgba(3,36,79,.32), 0 3px 10px -4px rgba(3,36,79,.16);
+      opacity: 0; transform: scale(.94); visibility: hidden;
+      transition: opacity .2s ease, transform .25s var(--ease), visibility 0s linear .25s;
+    }
+    .pop.open { opacity: 1; transform: none; visibility: visible; transition: opacity .25s ease, transform .4s var(--ease), visibility 0s; }
+    .pop::before { content: ""; position: absolute; left: var(--arrow, 24px); top: -6px; width: 11px; height: 11px; margin-left: -6px; background: #fff; border: solid rgba(19,35,59,.1); border-width: 1px 0 0 1px; transform: rotate(45deg); }
+    .pop.above::before { top: auto; bottom: -6px; border-width: 0 1px 1px 0; }
+    .pop h2 { font-size: 1.35rem; color: var(--navy); margin: 0 0 .7rem; padding-right: 2rem; }
+    .close { position: absolute; top: 4px; right: 4px; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; transition: color .15s ease, transform .1s ease-out; }
+    .close:active { transform: scale(.9); }
+    @media (hover: hover) { .close:hover { color: var(--navy); } }
+    .steps { margin: 0; padding-left: 1.2rem; }
+    .steps li + li { margin-top: .7rem; }
     .steps li::marker { color: var(--gold); font-weight: 700; }
     .steps strong { display: block; color: var(--navy); }
 
+    .invalid input[type="text"], .invalid input[type="email"] { border-color: var(--alert); }
+    .field-error { margin: .35rem 0 0; font-size: .88rem; font-weight: 700; line-height: 1.4; color: var(--alert); }
+    .done:not([hidden]) { animation: arrive .45s var(--ease) both; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
+    @keyframes appear { from { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .pop, .pop.open { transform: none; }
+      .done:not([hidden]) { animation: appear .2s ease both; }
+      .btn:active, .choice:active, .close:active { transform: none; }
+    }
+    @media (prefers-reduced-transparency: reduce) { .pop { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+    @media (prefers-contrast: more) { .pop { background: #fff; border-color: var(--ink); } .card, .choice, input, textarea { border-color: var(--muted); } }
     .done { text-align: center; padding: 2.4rem 1.4rem; }
     .done h2 { font-size: 2.2rem; }
     footer { text-align: center; font-size: .9rem; color: var(--muted); padding: 0 1rem 2.5rem; }
@@ -119,7 +148,7 @@
           <legend>Where are you with Iron Forums Houston?</legend>
           <div class="choice stacked">
             <label class="pick"><input type="radio" name="choice" value="in" /><span><strong>I'm in.</strong>I want to be a founding member at the January 14 kickoff.</span></label>
-            <button type="button" class="hint" id="whatNext" aria-haspopup="dialog"><span class="i" aria-hidden="true">i</span>What happens next</button>
+            <button type="button" class="hint" id="whatNext" aria-haspopup="dialog" aria-expanded="false" aria-controls="nextPop"><span class="i" aria-hidden="true">i</span>What happens next</button>
           </div>
           <label class="choice"><input type="radio" name="choice" value="interested" /><span><strong>I'm interested.</strong>Let's talk one-on-one.</span></label>
           <label class="choice" style="margin-bottom:0"><input type="radio" name="choice" value="later" /><span><strong>Not right now.</strong>But keep me posted.</span></label>
@@ -163,28 +192,58 @@
 
   <footer>Iron Forums Houston</footer>
 
-  <dialog id="nextDialog" aria-labelledby="nextTitle">
-    <button type="button" class="close" id="closeDialog" aria-label="Close" autofocus><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+  <div class="pop" id="nextPop" role="dialog" aria-labelledby="nextTitle">
+    <button type="button" class="close" id="closePop" aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     <h2 id="nextTitle">What happens next</h2>
     <ol class="steps">
       <li><strong>One-on-one.</strong> You will have a brief one-on-one with Heath to serve us in confirming a strong, mutual fit.</li>
       <li><strong>Onboarding.</strong> If we discern that it is a fit, you will be invited into the Forum and guided through onboarding to join as a member, with a time and financial commitment.</li>
     </ol>
-  </dialog>
+  </div>
 
   <script>
     (function () {
       var $ = function (id) { return document.getElementById(id); };
-      var form = $('nextForm'), dialog = $('nextDialog'), startedAt = Date.now();
+      var form = $('nextForm'), pop = $('nextPop'), startedAt = Date.now();
 
       // "What happens next" opens on mouse hover, or on click / tap.
       var prompt = $('whatNext'), hoverTimer = null, hoverReady = true;
+      function isOpen() { return pop.classList.contains('open'); }
+
+      // Sit just under the prompt (or above it if there's no room), growing from its "i".
+      function place() {
+        var r = prompt.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, gap = 10;
+        var anchor = r.left + 10;
+        var left = Math.max(12, Math.min(anchor - 28, document.documentElement.clientWidth - w - 12));
+        var above = r.bottom + gap + h > window.innerHeight && r.top - gap - h > 0;
+        var arrow = anchor - left;
+        pop.classList.toggle('above', above);
+        pop.style.left = (left + window.scrollX) + 'px';
+        pop.style.top = ((above ? r.top - gap - h : r.bottom + gap) + window.scrollY) + 'px';
+        pop.style.setProperty('--arrow', arrow + 'px');
+        pop.style.transformOrigin = arrow + 'px ' + (above ? '100%' : '0');
+      }
       function openNext() {
         clearTimeout(hoverTimer);
         hoverReady = false;
-        if (dialog.showModal && !dialog.open) dialog.showModal();
+        if (isOpen()) return;
+        place();
+        pop.classList.add('open');
+        prompt.setAttribute('aria-expanded', 'true');
       }
-      prompt.addEventListener('click', openNext);
+      function closeNext() {
+        clearTimeout(hoverTimer);
+        if (!isOpen()) return;
+        var hadFocus = pop.contains(document.activeElement);
+        pop.classList.remove('open');
+        prompt.setAttribute('aria-expanded', 'false');
+        if (hadFocus) prompt.focus({ preventScroll: true });
+      }
+      prompt.addEventListener('click', function (e) {
+        openNext();
+        // Keyboard users land on the close button.
+        if (e.detail === 0) setTimeout(function () { $('closePop').focus({ preventScroll: true }); }, 30);
+      });
       prompt.addEventListener('pointerenter', function (e) {
         // The short delay keeps it from popping up when the mouse only passes over.
         if (e.pointerType === 'mouse' && hoverReady) hoverTimer = setTimeout(openNext, 200);
@@ -192,23 +251,47 @@
       prompt.addEventListener('pointerleave', function () { clearTimeout(hoverTimer); });
       // After closing, hover works again only once the mouse has moved off the prompt.
       document.addEventListener('pointermove', function (e) {
-        if (!dialog.open && !prompt.contains(e.target)) hoverReady = true;
+        if (!isOpen() && !prompt.contains(e.target)) hoverReady = true;
       });
-      $('closeDialog').addEventListener('click', function () { dialog.close(); });
-      // A click outside the white box closes it.
-      dialog.addEventListener('click', function (e) {
-        var r = dialog.getBoundingClientRect();
-        if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
+      $('closePop').addEventListener('click', closeNext);
+      // A tap or click outside closes it. Scrolling doesn't count as a tap.
+      var down = null;
+      document.addEventListener('pointerdown', function (e) { down = { x: e.clientX, y: e.clientY }; });
+      document.addEventListener('pointerup', function (e) {
+        var tapped = down && Math.abs(e.clientX - down.x) < 10 && Math.abs(e.clientY - down.y) < 10;
+        if (tapped && !pop.contains(e.target) && !prompt.contains(e.target)) closeNext();
       });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNext(); });
+      window.addEventListener('resize', function () { if (isOpen()) place(); });
 
       $('introduce').href = 'mailto:?cc=hhaynes@ironforums.org'
         + '&subject=' + encodeURIComponent('Introducing you to Heath, Iron Forums Houston')
         + '&body=' + encodeURIComponent('I want to connect you with Heath Haynes (copied here), who leads Iron Forums Houston. I think you should be at the table.\n\nHeath, I\'ll let you take it from here.');
 
-      function fail(message, el) {
-        $('error').textContent = message;
-        if (el) el.focus();
+      function clearError(box) {
+        box.classList.remove('invalid');
+        var old = box.querySelector('.field-error');
+        if (old) old.remove();
       }
+      function failAt(input, message) {
+        var box = input.type === 'radio' ? input.closest('fieldset') : input.closest('.field');
+        clearError(box);
+        var note = document.createElement('p');
+        note.className = 'field-error';
+        note.setAttribute('role', 'alert');
+        note.textContent = message;
+        box.classList.add('invalid');
+        box.appendChild(note);
+        input.focus({ preventScroll: true });
+        box.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+      function fixed(e) {
+        var box = e.target.type === 'radio' || e.target.type === 'checkbox' ? form.querySelector('fieldset') : e.target.closest('.field');
+        if (box) clearError(box);
+      }
+      form.addEventListener('input', fixed);
+      form.addEventListener('change', fixed);
+      function fail(message) { $('error').textContent = message; }
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -226,10 +309,11 @@
           hp: $('hp').value,
           startedAt: startedAt
         };
-        if (!data.firstName) return fail('Please add your first name.', $('first'));
-        if (!data.lastName) return fail('Please add your last name.', $('last'));
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return fail('Please add a valid email.', $('email'));
-        if (!data.choice && !data.scholarship) return fail('Please pick where you are with Iron Forums Houston.', form.querySelector('input[name="choice"]'));
+        if (!data.firstName) return failAt($('first'), 'Please add your first name.');
+        if (!data.lastName) return failAt($('last'), 'Please add your last name.');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return failAt($('email'), 'Please add a valid email.');
+        if (!data.choice && !data.scholarship) return failAt(form.querySelector('input[name="choice"]'), 'Please pick where you are with Iron Forums Houston.');
+        closeNext();
 
         var button = $('send');
         button.disabled = true;
