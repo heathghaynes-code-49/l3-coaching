@@ -64,7 +64,7 @@ function notificationHtml(p) {
           ${row("Next step", p.choice)}
           ${row("Scholarships", p.scholarship ? "YES, wants to help fund" : "No")}
           ${row("Most valuable", p.valuable)}
-          ${row("Introducing", p.guest)}
+          ${row("Inviting", p.guest)}
         </table>
         <p style="margin:18px 0 0;font:400 12px/1.5 Helvetica,Arial,sans-serif;color:#8a97a5;">Reply to this email to respond directly to ${escapeHtml(p.firstName)}.</p>
       </div>

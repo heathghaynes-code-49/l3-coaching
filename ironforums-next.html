@@ -59,6 +59,9 @@
     .choice input { flex: none; width: 20px; height: 20px; margin: .15rem 0 0; accent-color: var(--navy); }
     .choice:has(input:checked) { border-color: var(--navy); background: rgba(4,51,112,.05); box-shadow: 0 0 0 1px var(--navy); }
     .choice strong { display: block; color: var(--navy); }
+    .hint { display: flex; align-items: center; gap: .45rem; margin-top: .55rem; font-size: .9rem; font-weight: 700; color: var(--navy); }
+    .hint .i { flex: none; width: 19px; height: 19px; border-radius: 50%; background: var(--gold); color: var(--navy-deep); font: 700 .8rem/19px 'Poppins', sans-serif; text-align: center; }
+    .choice:has(input:checked) .hint { display: none; }
     .linkish { background: none; border: 0; padding: .5rem 0; font: 700 .95rem 'Quicksand', sans-serif; color: var(--navy); text-decoration: underline; cursor: pointer; }
 
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 1rem 1.5rem; min-height: 48px; border-radius: 999px; border: 2px solid transparent; font: 600 1rem/1.25 'Poppins', sans-serif; text-decoration: none; cursor: pointer; }
@@ -113,7 +116,7 @@
       <div class="card">
         <fieldset>
           <legend>Where are you with Iron Forums Houston?</legend>
-          <label class="choice"><input type="radio" name="choice" value="in" /><span><strong>I'm in.</strong>I want to be a founding member at the January 14 kickoff.</span></label>
+          <label class="choice"><input type="radio" name="choice" value="in" /><span><strong>I'm in.</strong>I want to be a founding member at the January 14 kickoff.<span class="hint"><span class="i" aria-hidden="true">i</span>Select to see what happens next</span></span></label>
           <button type="button" class="linkish" id="whatNext" hidden>What happens next?</button>
           <label class="choice"><input type="radio" name="choice" value="interested" /><span><strong>I'm interested.</strong>Let's talk one-on-one.</span></label>
           <label class="choice" style="margin-bottom:0"><input type="radio" name="choice" value="later" /><span><strong>Not right now.</strong>But keep me posted.</span></label>
@@ -138,7 +141,7 @@
         <p>Invite them, then connect me with them directly. Guests can't just show up, so I need to get them what they need.</p>
         <p><a class="btn btn-ghost" id="introduce" href="#">Introduce us by email</a></p>
         <div class="field" style="margin-bottom:0">
-          <label class="lbl" for="guest">Who are you introducing? (optional)</label>
+          <label class="lbl" for="guest">Who are you inviting so I can look out for them? (optional)</label>
           <input type="text" id="guest" maxlength="200" />
         </div>
       </div>
