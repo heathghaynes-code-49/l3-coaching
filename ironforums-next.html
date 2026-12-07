@@ -75,6 +75,10 @@
     dialog { width: min(92vw, 460px); border: 0; border-radius: var(--radius); padding: 1.6rem 1.4rem; color: var(--ink); box-shadow: 0 30px 70px -20px rgba(3,36,79,.5); }
     dialog::backdrop { background: rgba(3,36,79,.55); }
     dialog h2 { font-size: 1.9rem; color: var(--navy); margin-bottom: .8rem; }
+    .steps { margin: 0 0 1.2rem; padding-left: 1.3rem; }
+    .steps li { margin-bottom: .8rem; }
+    .steps li::marker { color: var(--gold); font-weight: 700; }
+    .steps strong { display: block; color: var(--navy); }
 
     .done { text-align: center; padding: 2.4rem 1.4rem; }
     .done h2 { font-size: 2.2rem; }
@@ -155,8 +159,10 @@
 
   <dialog id="nextDialog" aria-labelledby="nextTitle">
     <h2 id="nextTitle">What happens next</h2>
-    <p>If you want to be a member, you will have a brief one-on-one with Heath to serve us in making sure this is a mutual fit.</p>
-    <p>If we discern that it is, you will be invited into the Forum and guided through the process of joining.</p>
+    <ol class="steps">
+      <li><strong>Onboarding.</strong> You go through an onboarding process to confirm a strong fit. It starts with a brief one-on-one with Heath to serve us in making sure this is a mutual fit.</li>
+      <li><strong>Membership.</strong> If we discern that it is, you will be invited into the Forum and guided through the process of joining. You join as a member, with a time and financial commitment.</li>
+    </ol>
     <button type="button" class="btn btn-navy btn-block" id="closeDialog" autofocus>Got it</button>
   </dialog>
 
