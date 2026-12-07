@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Your Next Step | Iron Forums Houston</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#043370" />
+
+  <link rel="icon" href="iron-forums/favicon.ico" sizes="any">
+  <link rel="icon" href="iron-forums/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="iron-forums/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@500;600;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #043370; --navy-deep: #03244f; --gold: #dc981b; --gold-soft: #fdf3dc; --paper: #f8f4ed;
+      --ink: #13233b; --muted: #55657d; --line: rgba(19,35,59,.16); --radius: 18px;
+      --ease: cubic-bezier(.32,.72,0,1); /* settles smoothly, no bounce */
+      --alert: #a3271b;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font: 500 1.08rem/1.6 'Quicksand', system-ui, sans-serif; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    h1, h2 { font-family: 'League Spartan', system-ui, sans-serif; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; margin: 0; }
+    p { margin: 0 0 1rem; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: 6px; }
+
+    .top { background: #fff; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; justify-content: center; padding: .9rem 1rem; }
+    .brand img { height: 74px; width: auto; }
+    .loc-rule { width: 1px; height: 30px; margin: 0 12px; background: rgba(19,35,59,.28); }
+    .loc-name { display: flex; flex-direction: column; font: 700 12px/1.25 'League Spartan', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--navy); }
+    .loc-name small { font: 600 .72rem/1.25 'Quicksand', sans-serif; color: var(--muted); }
+
+    main { max-width: 600px; margin: 0 auto; padding: 2rem 1.15rem 4rem; }
+    h1 { font-size: clamp(2.4rem, 10vw, 3.4rem); color: var(--navy); margin-bottom: .6rem; }
+    .lede { font-size: 1.2rem; margin-bottom: 1.6rem; }
+
+    .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem 1.2rem; margin-bottom: 1rem; }
+    .card h2 { font-size: 1.55rem; color: var(--navy); margin-bottom: .6rem; }
+    .card.gold { background: var(--gold-soft); border-color: rgba(220,152,27,.55); }
+    .two { display: grid; gap: 0 .8rem; }
+    @media (min-width: 520px) { .two { grid-template-columns: 1fr 1fr; } .card { padding: 1.7rem; } }
+    label.lbl { display: block; font-size: .85rem; font-weight: 700; color: var(--muted); margin: 0 0 .3rem; }
+    .field { margin-bottom: 1rem; }
+    input[type="text"], input[type="email"], input[type="tel"], textarea {
+      width: 100%; font: 600 1rem/1.4 'Quicksand', sans-serif; color: var(--ink); background: #fff;
+      border: 1.5px solid var(--line); border-radius: 12px; padding: .8rem .9rem;
+    }
+    textarea { min-height: 96px; resize: vertical; }
+    input:focus, textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(4,51,112,.14); }
+    fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+    legend { padding: 0; font: 700 1.55rem/1.1 'League Spartan', sans-serif; color: var(--navy); margin-bottom: .9rem; }
+    .choice { display: flex; gap: .8rem; align-items: flex-start; padding: .95rem 1rem; border: 1.5px solid var(--line); border-radius: 14px; margin-bottom: .6rem; cursor: pointer; background: #fff; transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease, transform .1s ease-out; -webkit-tap-highlight-color: transparent; }
+    label.choice:active { transform: scale(.985); }
+    .choice input { flex: none; width: 20px; height: 20px; margin: .15rem 0 0; accent-color: var(--navy); }
+    .choice:has(input:checked) { border-color: var(--navy); background: rgba(4,51,112,.05); box-shadow: 0 0 0 1px var(--navy); }
+    .choice strong { display: block; color: var(--navy); }
+    .choice.stacked { flex-direction: column; gap: 0; padding-bottom: .4rem; cursor: default; }
+    .pick { display: flex; gap: .8rem; align-items: flex-start; cursor: pointer; }
+    .hint { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; margin-left: 1.9rem; padding: 0; background: none; border: 0; font: 700 .95rem 'Quicksand', sans-serif; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; transition: opacity .1s ease; }
+    .hint:active { opacity: .55; }
+    .hint .i { flex: none; width: 19px; height: 19px; border-radius: 50%; background: var(--gold); color: var(--navy-deep); font: 700 .8rem/19px 'Poppins', sans-serif; text-align: center; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 1rem 1.5rem; min-height: 48px; border-radius: 999px; border: 2px solid transparent; font: 600 1rem/1.25 'Poppins', sans-serif; text-decoration: none; cursor: pointer; transition: transform .1s ease-out, opacity .2s ease; -webkit-tap-highlight-color: transparent; }
+    .btn:active { transform: scale(.97); }
+    .btn-gold { background: var(--gold); color: var(--navy-deep); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-ghost { border-color: rgba(4,51,112,.35); color: var(--navy); background: transparent; }
+    .btn-block { width: 100%; }
+    .btn[disabled] { opacity: .6; cursor: default; }
+    .error { color: #a3271b; font-weight: 700; margin: 0 0 .8rem; }
+    .error:empty { display: none; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    /* "What happens next": a popover that grows out of its prompt and leaves the same way */
+    .pop {
+      position: absolute; z-index: 20; width: min(360px, calc(100vw - 24px)); padding: 1.15rem 1.2rem 1.25rem;
+      font-size: 1rem; line-height: 1.55; color: var(--ink);
+      background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(19,35,59,.1); border-radius: 16px;
+      box-shadow: 0 18px 45px -14px rgba(3,36,79,.32), 0 3px 10px -4px rgba(3,36,79,.16);
+      opacity: 0; transform: scale(.94); visibility: hidden;
+      transition: opacity .2s ease, transform .25s var(--ease), visibility 0s linear .25s;
+    }
+    .pop.open { opacity: 1; transform: none; visibility: visible; transition: opacity .25s ease, transform .4s var(--ease), visibility 0s; }
+    .pop::before { content: ""; position: absolute; left: var(--arrow, 24px); top: -6px; width: 11px; height: 11px; margin-left: -6px; background: #fff; border: solid rgba(19,35,59,.1); border-width: 1px 0 0 1px; transform: rotate(45deg); }
+    .pop.above::before { top: auto; bottom: -6px; border-width: 0 1px 1px 0; }
+    .pop h2 { font-size: 1.35rem; color: var(--navy); margin: 0 0 .7rem; padding-right: 2rem; }
+    .close { position: absolute; top: 4px; right: 4px; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; transition: color .15s ease, transform .1s ease-out; }
+    .close:active { transform: scale(.9); }
+    @media (hover: hover) { .close:hover { color: var(--navy); } }
+    .steps { margin: 0; padding-left: 1.2rem; }
+    .steps li + li { margin-top: .7rem; }
+    .steps li::marker { color: var(--gold); font-weight: 700; }
+    .steps strong { display: block; color: var(--navy); }
+
+    .invalid input[type="text"], .invalid input[type="email"] { border-color: var(--alert); }
+    .field-error { margin: .35rem 0 0; font-size: .88rem; font-weight: 700; line-height: 1.4; color: var(--alert); }
+    .done:not([hidden]) { animation: arrive .45s var(--ease) both; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
+    @keyframes appear { from { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .pop, .pop.open { transform: none; }
+      .done:not([hidden]) { animation: appear .2s ease both; }
+      .btn:active, .choice:active, .close:active { transform: none; }
+    }
+    @media (prefers-reduced-transparency: reduce) { .pop { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+    @media (prefers-contrast: more) { .pop { background: #fff; border-color: var(--ink); } .card, .choice, input, textarea { border-color: var(--muted); } }
+    .done { text-align: center; padding: 2.4rem 1.4rem; }
+    .done h2 { font-size: 2.2rem; }
+    footer { text-align: center; font-size: .9rem; color: var(--muted); padding: 0 1rem 2.5rem; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="iron-forums/iron-forums-logo.png" alt="Iron Forums — Connect, Sharpen, Grow" width="900" height="518" />
+      <span class="loc-rule" aria-hidden="true"></span>
+      <span class="loc-name">Houston<small>Texas</small></span>
+    </div>
+  </header>
+
+  <main>
+    <div id="intro">
+      <h1>What's your next step?</h1>
+      <p class="lede">You've had a taste. Tell me where you are.</p>
+    </div>
+
+    <form id="nextForm" novalidate>
+      <div class="card">
+        <div class="two">
+          <div class="field"><label class="lbl" for="first">First name</label><input type="text" id="first" autocomplete="given-name" maxlength="60" /></div>
+          <div class="field"><label class="lbl" for="last">Last name</label><input type="text" id="last" autocomplete="family-name" maxlength="60" /></div>
+        </div>
+        <div class="field"><label class="lbl" for="email">Email</label><input type="email" id="email" autocomplete="email" inputmode="email" maxlength="320" /></div>
+        <div class="field" style="margin-bottom:0"><label class="lbl" for="phone">Phone (optional)</label><input type="tel" id="phone" autocomplete="tel" maxlength="40" /></div>
+      </div>
+
+      <div class="card">
+        <fieldset>
+          <legend>Where are you with Iron Forums Houston?</legend>
+          <div class="choice stacked">
+            <label class="pick"><input type="radio" name="choice" value="in" /><span><strong>I'm in.</strong>I want to be a founding member at the January 14 kickoff.</span></label>
+            <button type="button" class="hint" id="whatNext" aria-haspopup="dialog" aria-expanded="false" aria-controls="nextPop"><span class="i" aria-hidden="true">i</span>What happens next</button>
+          </div>
+          <label class="choice"><input type="radio" name="choice" value="interested" /><span><strong>I'm interested.</strong>Let's talk one-on-one.</span></label>
+          <label class="choice" style="margin-bottom:0"><input type="radio" name="choice" value="later" /><span><strong>Not right now.</strong>But keep me posted.</span></label>
+        </fieldset>
+      </div>
+
+      <div class="card">
+        <div class="field" style="margin-bottom:0">
+          <label class="lbl" for="valuable">What was most valuable this morning? (optional)</label>
+          <textarea id="valuable" maxlength="2000"></textarea>
+        </div>
+      </div>
+
+      <div class="card gold">
+        <h2>Help a leader get in the room.</h2>
+        <p>Some leaders who are in the season of needing a Forum the most are in a season of being able to afford it the least. Member or not, you can help.</p>
+        <label class="choice" style="margin-bottom:0"><input type="checkbox" id="scholarship" /><span><strong>I want to help fund scholarships.</strong>Reach out to me.</span></label>
+      </div>
+
+      <div class="card">
+        <h2>Who else should be at the table?</h2>
+        <p>Invite them, then connect me with them directly. Guests can't just show up, so I need to get them what they need.</p>
+        <p><a class="btn btn-ghost" id="introduce" href="#">Introduce us by email</a></p>
+        <div class="field" style="margin-bottom:0">
+          <label class="lbl" for="guest">Who are you inviting so I can look out for them? (optional)</label>
+          <input type="text" id="guest" maxlength="200" />
+        </div>
+      </div>
+
+      <div class="hp" aria-hidden="true"><label for="hp">Leave this empty</label><input type="text" id="hp" name="nx_leave_blank" tabindex="-1" autocomplete="off" /></div>
+
+      <p class="error" id="error" role="alert"></p>
+      <button type="submit" class="btn btn-gold btn-block" id="send">Send my next step</button>
+    </form>
+
+    <div class="card done" id="done" hidden tabindex="-1">
+      <h2>Thank you.</h2>
+      <p>I'll be in touch soon. You don't have to lead alone.</p>
+    </div>
+  </main>
+
+  <footer>Iron Forums Houston</footer>
+
+  <div class="pop" id="nextPop" role="dialog" aria-labelledby="nextTitle">
+    <button type="button" class="close" id="closePop" aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <h2 id="nextTitle">What happens next</h2>
+    <ol class="steps">
+      <li><strong>One-on-one.</strong> You will have a brief one-on-one with Heath to serve us in confirming a strong, mutual fit.</li>
+      <li><strong>Onboarding.</strong> If we discern that it is a fit, you will be invited into the Forum and guided through onboarding to join as a member, with a time and financial commitment.</li>
+    </ol>
+  </div>
+
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var form = $('nextForm'), pop = $('nextPop'), startedAt = Date.now();
+
+      // "What happens next" opens on mouse hover, or on click / tap.
+      var prompt = $('whatNext'), hoverTimer = null, hoverReady = true;
+      function isOpen() { return pop.classList.contains('open'); }
+
+      // Sit just under the prompt (or above it if there's no room), growing from its "i".
+      function place() {
+        var r = prompt.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, gap = 10;
+        var anchor = r.left + 10;
+        var left = Math.max(12, Math.min(anchor - 28, document.documentElement.clientWidth - w - 12));
+        var above = r.bottom + gap + h > window.innerHeight && r.top - gap - h > 0;
+        var arrow = anchor - left;
+        pop.classList.toggle('above', above);
+        pop.style.left = (left + window.scrollX) + 'px';
+        pop.style.top = ((above ? r.top - gap - h : r.bottom + gap) + window.scrollY) + 'px';
+        pop.style.setProperty('--arrow', arrow + 'px');
+        pop.style.transformOrigin = arrow + 'px ' + (above ? '100%' : '0');
+      }
+      function openNext() {
+        clearTimeout(hoverTimer);
+        hoverReady = false;
+        if (isOpen()) return;
+        place();
+        pop.classList.add('open');
+        prompt.setAttribute('aria-expanded', 'true');
+      }
+      function closeNext() {
+        clearTimeout(hoverTimer);
+        if (!isOpen()) return;
+        var hadFocus = pop.contains(document.activeElement);
+        pop.classList.remove('open');
+        prompt.setAttribute('aria-expanded', 'false');
+        if (hadFocus) prompt.focus({ preventScroll: true });
+      }
+      prompt.addEventListener('click', function (e) {
+        openNext();
+        // Keyboard users land on the close button.
+        if (e.detail === 0) setTimeout(function () { $('closePop').focus({ preventScroll: true }); }, 30);
+      });
+      prompt.addEventListener('pointerenter', function (e) {
+        // The short delay keeps it from popping up when the mouse only passes over.
+        if (e.pointerType === 'mouse' && hoverReady) hoverTimer = setTimeout(openNext, 200);
+      });
+      prompt.addEventListener('pointerleave', function () { clearTimeout(hoverTimer); });
+      // After closing, hover works again only once the mouse has moved off the prompt.
+      document.addEventListener('pointermove', function (e) {
+        if (!isOpen() && !prompt.contains(e.target)) hoverReady = true;
+      });
+      $('closePop').addEventListener('click', closeNext);
+      // A tap or click outside closes it. Scrolling doesn't count as a tap.
+      var down = null;
+      document.addEventListener('pointerdown', function (e) { down = { x: e.clientX, y: e.clientY }; });
+      document.addEventListener('pointerup', function (e) {
+        var tapped = down && Math.abs(e.clientX - down.x) < 10 && Math.abs(e.clientY - down.y) < 10;
+        if (tapped && !pop.contains(e.target) && !prompt.contains(e.target)) closeNext();
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNext(); });
+      window.addEventListener('resize', function () { if (isOpen()) place(); });
+
+      $('introduce').href = 'mailto:?cc=hhaynes@ironforums.org'
+        + '&subject=' + encodeURIComponent('Introducing you to Heath, Iron Forums Houston')
+        + '&body=' + encodeURIComponent('I want to connect you with Heath Haynes (copied here), who leads Iron Forums Houston. I think you should be at the table.\n\nHeath, I\'ll let you take it from here.');
+
+      function clearError(box) {
+        box.classList.remove('invalid');
+        var old = box.querySelector('.field-error');
+        if (old) old.remove();
+      }
+      function failAt(input, message) {
+        var box = input.type === 'radio' ? input.closest('fieldset') : input.closest('.field');
+        clearError(box);
+        var note = document.createElement('p');
+        note.className = 'field-error';
+        note.setAttribute('role', 'alert');
+        note.textContent = message;
+        box.classList.add('invalid');
+        box.appendChild(note);
+        input.focus({ preventScroll: true });
+        box.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+      function fixed(e) {
+        var box = e.target.type === 'radio' || e.target.type === 'checkbox' ? form.querySelector('fieldset') : e.target.closest('.field');
+        if (box) clearError(box);
+      }
+      form.addEventListener('input', fixed);
+      form.addEventListener('change', fixed);
+      function fail(message) { $('error').textContent = message; }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        $('error').textContent = '';
+        var choice = form.querySelector('input[name="choice"]:checked');
+        var data = {
+          firstName: $('first').value.trim(),
+          lastName: $('last').value.trim(),
+          email: $('email').value.trim(),
+          phone: $('phone').value.trim(),
+          choice: choice ? choice.value : '',
+          scholarship: $('scholarship').checked,
+          valuable: $('valuable').value.trim(),
+          guest: $('guest').value.trim(),
+          hp: $('hp').value,
+          startedAt: startedAt
+        };
+        if (!data.firstName) return failAt($('first'), 'Please add your first name.');
+        if (!data.lastName) return failAt($('last'), 'Please add your last name.');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return failAt($('email'), 'Please add a valid email.');
+        if (!data.choice && !data.scholarship) return failAt(form.querySelector('input[name="choice"]'), 'Please pick where you are with Iron Forums Houston.');
+        closeNext();
+
+        var button = $('send');
+        button.disabled = true;
+        button.textContent = 'Sending…';
+        fetch('/.netlify/functions/iron-forums-next', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        }).then(function (res) {
+          if (!res.ok) throw new Error('bad status');
+          form.hidden = true;
+          $('intro').hidden = true;
+          $('done').hidden = false;
+          window.scrollTo(0, 0);
+          $('done').focus({ preventScroll: true });
+        }).catch(function () {
+          button.disabled = false;
+          button.textContent = 'Send my next step';
+          fail('That didn\'t go through. Please try again, or email hhaynes@ironforums.org.');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
